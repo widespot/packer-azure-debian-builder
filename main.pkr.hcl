@@ -43,6 +43,7 @@ locals {
   packer_packages = []
 
   pyenv_packages = [
+    "git",
     "build-essential",
     "curl",
     "ca-certificates",
@@ -83,32 +84,32 @@ locals {
   features = [
     {
       enabled   = true
-      script    = "${path.root}/scripts/utils-fix-locale.sh"
+      script    = "${abspath(path.root)}/scripts/utils-fix-locale.sh"
       template  = null
     },
     {
       enabled   = true
-      script    = "${path.root}/scripts/utils-azdo-sudo.sh"
+      script    = "${abspath(path.root)}/scripts/utils-azdo-sudo.sh"
       template  = null
     },
     {
       enabled   = var.enable_azcli
-      script    = "${path.root}/scripts/install-azcli.sh"
+      script    = "${abspath(path.root)}/scripts/install-azcli.sh"
       template  = null
     },
     {
       enabled   = var.enable_docker
-      script    = "${path.root}/scripts/install-docker.sh"
+      script    = "${abspath(path.root)}/scripts/install-docker.sh"
       template  = null
     },
     {
       enabled   = var.enable_packer
-      script    = "${path.root}/scripts/install-packer.sh"
+      script    = "${abspath(path.root)}/scripts/install-packer.sh"
       template  = null
     },
     {
       enabled   = var.enable_nvm
-      script    = "${path.root}/scripts/install-nvm.sh"
+      script    = "${abspath(path.root)}/scripts/install-nvm.sh"
       template  = {
         nvm_version = var.nvm_version
         nvm_node_version = var.nvm_node_version
@@ -116,19 +117,19 @@ locals {
     },
     {
       enabled   = var.enable_pyenv
-      script    = "${path.root}/scripts/install-pyenv.sh"
+      script    = "${abspath(path.root)}/scripts/install-pyenv.sh"
       template  = {
         python_version = var.pyenv_python_version
       }
     },
     {
       enabled   = var.enable_qemu
-      script    = "${path.root}/scripts/install-qemu.sh"
+      script    = "${abspath(path.root)}/scripts/install-qemu.sh"
       template  = null
     },
     {
       enabled   = var.enable_virtualbox
-      script    = "${path.root}/scripts/install-virtualbox.sh"
+      script    = "${abspath(path.root)}/scripts/install-virtualbox.sh"
       template  = null
     },
   ]
@@ -143,7 +144,7 @@ build {
       "PACKAGES=${join(" ", local.install_packages)}",
       "DEBIAN_FRONTEND=noninteractive",
     ]
-    script = "${path.root}/scripts/install-packages.sh"
+    script = "${abspath(path.root)}/scripts/install-packages.sh"
   }
 
   dynamic "provisioner" {
@@ -162,7 +163,7 @@ build {
   }
 
   dynamic "provisioner" {
-    for_each = local.features
+    for_each = [for feature in local.features : feature if feature.enabled]
 
     labels = ["shell"]
 
@@ -171,6 +172,16 @@ build {
         "chmod +x /tmp/${basename(provisioner.value.script)}",
         "/tmp/${basename(provisioner.value.script)}",
       ]
+    }
+  }
+
+  dynamic "provisioner" {
+    for_each = var.test_pyenv ? [1] : []
+
+    labels = ["shell"]
+
+    content {
+      script = "${abspath(path.root)}/scripts/test-pyenv.sh"
     }
   }
 

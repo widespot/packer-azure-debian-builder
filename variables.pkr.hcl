@@ -63,6 +63,12 @@ variable "pyenv_python_version" {
   description = "Version of Python to install and enable globally when PyEnv is enabled"
 }
 
+variable "test_pyenv" {
+  type        = bool
+  description = "Enable pyenv test execution."
+  default     = false
+}
+
 variable "enable_docker" {
   type        = bool
   description = "Enable Docker installation."

@@ -41,6 +41,7 @@ packer build --var-file ./variables.pkrvars.hcl ./packer-azure-debian-builder
 | <a name="input_resource_group_location"></a> [resource\_group\_location](#input\_resource\_group\_location) | Azure region. | `string` | `"westeurope"` | no |
 | <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | Resource group where the resulting managed image is created. | `string` | n/a | yes |
 | <a name="input_subscription_id"></a> [subscription\_id](#input\_subscription\_id) | Azure subscription ID used by Packer. | `string` | n/a | yes |
+| <a name="input_test_pyenv"></a> [test\_pyenv](#input\_test\_pyenv) | Enable pyenv test execution. | `bool` | `false` | no |
 | <a name="input_vm_image_name"></a> [vm\_image\_name](#input\_vm\_image\_name) | Managed image name. | `string` | `"azdo-debian-runner"` | no |
 | <a name="input_vm_size"></a> [vm\_size](#input\_vm\_size) | Temporary VM size used during image build. | `string` | `"Standard_D8s_v5"` | no |
 <!-- END_TF_DOCS -->

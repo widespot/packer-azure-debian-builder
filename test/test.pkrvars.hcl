@@ -1,0 +1,9 @@
+packages=[]
+enable_azcli=false
+enable_docker=false
+enable_nvm=false
+enable_packer=false
+enable_pyenv=false
+enable_qemu=false
+enable_virtualbox=false
+test_pyenv=false
