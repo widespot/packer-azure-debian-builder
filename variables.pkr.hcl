@@ -41,6 +41,7 @@ variable "packages" {
     "python3-pip",
     "python3-cryptography",
     "unzip",
+    "rsync",
     "zip",
     # Build .iso files
     "xorriso",
