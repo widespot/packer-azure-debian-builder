@@ -20,6 +20,72 @@ variable "vm_image_name" {
   default     = "azdo-debian-runner"
 }
 
+variable "managed_image_name" {
+  type        = string
+  description = "Legacy managed image name. When null, no managed image is published."
+  default     = null
+}
+
+variable "managed_image_resource_group_name" {
+  type        = string
+  description = "Resource group where the legacy managed image is created. Defaults to resource_group_name when null."
+  default     = null
+}
+
+variable "gallery_name" {
+  type        = string
+  description = "Azure Compute Gallery (Shared Image Gallery) name. When set, the image is also published as a gallery image version."
+  default     = null
+}
+
+variable "gallery_resource_group_name" {
+  type        = string
+  description = "Resource group of the Azure Compute Gallery. Defaults to resource_group_name when null."
+  default     = null
+}
+
+variable "gallery_image_name" {
+  type        = string
+  description = "Gallery image definition name. Defaults to vm_image_name when null."
+  default     = null
+}
+
+variable "gallery_image_version" {
+  type        = string
+  description = "Gallery image version to publish (semantic version, e.g. 1.0.0). Must be unique per image definition."
+  default     = "1.0.0"
+}
+
+variable "gallery_image_publisher" {
+  type        = string
+  description = "Publisher of the gallery image definition (metadata for the definition; not consumed by the azure-arm builder for gallery destinations)."
+  default     = null
+}
+
+variable "gallery_image_offer" {
+  type        = string
+  description = "Offer of the gallery image definition (metadata for the definition; not consumed by the azure-arm builder for gallery destinations)."
+  default     = null
+}
+
+variable "gallery_image_sku" {
+  type        = string
+  description = "SKU of the gallery image definition (metadata for the definition; not consumed by the azure-arm builder for gallery destinations)."
+  default     = null
+}
+
+variable "gallery_replication_regions" {
+  type        = list(string)
+  description = "Regions to replicate the gallery image version to. Defaults to resource_group_location when empty."
+  default     = []
+}
+
+variable "gallery_storage_account_type" {
+  type        = string
+  description = "Storage account type for the gallery image version."
+  default     = "Standard_LRS"
+}
+
 variable "vm_size" {
   type        = string
   description = "Temporary VM size used during image build."

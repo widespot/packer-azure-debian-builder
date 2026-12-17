@@ -2,10 +2,7 @@ source "azure-arm" "debian" {
   subscription_id    = var.subscription_id
   use_azure_cli_auth = true
 
-  managed_image_name                = var.vm_image_name
-  managed_image_resource_group_name = var.resource_group_name
-  location                          = var.resource_group_location
-
+  location        = var.resource_group_location
   os_type         = "Linux"
   image_publisher = "Debian"
   image_offer     = "debian-12"
@@ -16,6 +13,25 @@ source "azure-arm" "debian" {
   azure_tags = {
     workload   = "azdo-runner"
     managed_by = "packer"
+  }
+
+  # The azure-arm builder has no managed_image_location attribute, so the image is stored in the build location
+  managed_image_name                = var.managed_image_name
+  managed_image_resource_group_name = var.managed_image_name == null ? null : coalesce(var.managed_image_resource_group_name, var.resource_group_name)
+
+  # Optional Azure Compute Gallery (Shared Image Gallery) destination.
+  dynamic "shared_image_gallery_destination" {
+    for_each = var.gallery_name == null ? [] : [1]
+
+    content {
+      subscription         = var.subscription_id
+      resource_group       = coalesce(var.gallery_resource_group_name, var.resource_group_name)
+      gallery_name         = var.gallery_name
+      image_name           = var.gallery_image_name
+      image_version        = var.gallery_image_version
+      replication_regions  = coalescelist(var.gallery_replication_regions, [var.resource_group_location])
+      storage_account_type = var.gallery_storage_account_type
+    }
   }
 }
 
